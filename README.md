@@ -1,6 +1,6 @@
 # PwChange
 
-PwChange is a self-service password-change web application for Active Directory. It runs on ASP.NET Core 8 and Windows/IIS and allows a user to change their password by supplying the current password.
+PwChange is a self-service password-change web application for Active Directory. It runs on ASP.NET Core 10 and Windows/IIS and allows a user to change their password by supplying the current password.
 
 The application supports:
 
@@ -15,14 +15,14 @@ The application supports:
 
 ### Build machine
 
-- .NET 8 SDK
+- .NET 10 SDK
 - Windows PowerShell 5.1 or PowerShell 7
 - Optional internet access only when preparing offline packages
 
 ### IIS server
 
 - Windows Server joined to the Active Directory domain
-- IIS with the ASP.NET Core Module v2/.NET 8 Hosting Bundle
+- IIS with the ASP.NET Core Module v2/.NET 10 Hosting Bundle
 - An HTTPS certificate for the website hostname
 - Outbound TCP 636 access to an LDAPS-capable domain controller
 - A trusted LDAPS certificate chain on the IIS server
@@ -171,9 +171,9 @@ Each event contains a timestamp, username, source IP, and outcome code. Password
 
 ### Build cannot restore packages
 
-- Confirm `packages\system.directoryservices.protocols.8.0.0.nupkg` exists.
+- Confirm `packages\system.directoryservices.protocols.10.0.0.nupkg` exists.
 - Confirm `nuget.config` contains the offline package source.
-- Run `dotnet --info` and confirm the .NET 8 SDK is available.
+- Run `dotnet --info` and confirm the .NET 10 SDK is available.
 
 ### LDAPS certificate errors
 
@@ -190,4 +190,4 @@ Each event contains a timestamp, username, source IP, and outcome code. Password
 
 ### Deployment script reports AspNetCoreModuleV2 missing
 
-Install the matching .NET 8 Hosting Bundle on the IIS server, then restart IIS.
+Install the matching .NET 10 Hosting Bundle on the IIS server, then restart IIS.
